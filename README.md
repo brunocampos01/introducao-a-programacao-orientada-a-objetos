@@ -281,6 +281,10 @@ A semântica se refere ao significado que se quer dizer. Alguns tipos de erros p
 
 ---
 
+#### Licença
+- Código-fonte: [MIT](LICENSE)
+- Textos e imagens deste README: [CC BY-SA 4.0](http://creativecommons.org/licenses/by-sa/4.0/)
+
 #### Referências 
 - Aulas do professor Mariane - UFSC
 - Java: como programar (Paul Deitel)
