@@ -1,4 +1,4 @@
-public class TipoTrinagulo {
+public class TipoTriangulo {
     public static void main(String[] args) {
         // testes
         System.out.println(tipoDeTriangulo(5, 5, 5));
@@ -13,7 +13,7 @@ public class TipoTrinagulo {
         if (ladoA != ladoB && ladoA != ladoC && ladoB != ladoC) {
             return ("escaleno");
         } else {
-            return ("isoceles");
+            return ("isosceles");
         }
     }
 }

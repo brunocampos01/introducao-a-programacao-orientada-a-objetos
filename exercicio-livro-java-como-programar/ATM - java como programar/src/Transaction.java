@@ -1,16 +1,16 @@
 
-public abstract class Trasaction {
+public abstract class Transaction {
 	private int accountNumber;
 	private Screen screen;
-	private BankDataBase bankDataBase;
+	private BankDatabase bankDatabase;
 	
 	
-	//cosntrutor padrao
-	public Trasaction (int userAccountNumber, Screen atmScreen, BankDataBase atmBankDataBase)
+	//construtor padrao
+	public Transaction (int userAccountNumber, Screen atmScreen, BankDatabase atmBankDatabase)
 	{
 		accountNumber = userAccountNumber;
 		screen = atmScreen;
-		bankDataBase = atmBankDataBase;
+		bankDatabase = atmBankDatabase;
 	}
 	
 	public int getAccountNumber()
@@ -23,9 +23,9 @@ public abstract class Trasaction {
 		return screen;
 	}
 	
-	public BankDataBase getBankDataBase()
+	public BankDatabase getBankDatabase()
 	{
-		return bankDataBase;
+		return bankDatabase;
 	}
 	
 	//executa as operacoes

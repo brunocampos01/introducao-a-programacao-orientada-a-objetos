@@ -9,13 +9,14 @@ public class MaiorValorAleatorio {
     }
 
     public static int maiorValor(int numValores, int n) {
-        int num = 0;
-        System.out.print("Foi gerado os números = ");
-        for (int i = 1; numValores >= i; i++) {
-            num = (int) (Math.random() * n);
-            System.out.print(num + "| ");
+        int maior = 0;
+        System.out.print("Foram gerados os números = ");
+        for (int i = 1; i <= numValores; i++) {
+            int num = (int) (Math.random() * n) + 1; // intervalo [1, n]
+            System.out.print(num + " | ");
+            maior = Math.max(maior, num);
         }
-        return Math.max(1, num);
+        return maior;
     }
 
 }

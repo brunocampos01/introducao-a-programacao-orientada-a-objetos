@@ -1,14 +1,30 @@
-# Introdução a Programação Orientada à Objetos
+# Introdução à Programação Orientada a Objetos
 ![License](https://img.shields.io/badge/Code%20License-MIT-blue.svg)
 ![java](https://img.shields.io/badge/UFSC-Introdu%C3%A7%C3%A3o%20a%20programa%C3%A7%C3%A3o%20orientada%20%C3%A0%20objetos-blue.svg)
 
-Exercícios, exemplos e resumos sobre fundametos de programação orientada à objetos.
+Exercícios, exemplos e resumos sobre fundamentos de programação orientada a objetos.
 
 ## Requirements
 | Requisite      | Version  |
 |----------------|----------|
-| Java           | 1.8.0_282|
-| Javac          | 1.8.0_282|
+| Java (JDK)     | 8 ou superior |
+
+## Como executar
+Cada arquivo das pastas de exercícios é um programa independente:
+
+```bash
+cd primeiros-programas
+javac AnoBissexto.java
+java AnoBissexto
+```
+
+O estudo de caso do ATM é um projeto com várias classes, então compile a pasta inteira:
+
+```bash
+cd "exercicio-livro-java-como-programar/ATM - java como programar/src"
+javac *.java
+java ATMCaseStudy
+```
 
 ## Sumário
 ### Exercícios em Java
@@ -16,6 +32,7 @@ Exercícios, exemplos e resumos sobre fundametos de programação orientada à o
 - [Algoritmos matemáticos](algoritmos-matematicos)
 - [Estruturas de seleção](estruturas-de-selecao)
 - [Estruturas de repetição](estruturas-de-repeticao)
+- [Estudo de caso ATM (Java: como programar)](exercicio-livro-java-como-programar/ATM%20-%20java%20como%20programar/src)
 
 ### Instruções de Controle
 - Estrutura de sequência (o processador lê linha por linha)
@@ -68,7 +85,7 @@ Em UML:
 O que isso significa em português claro: "a cada elemento de nameArray, atribua o elemento a variável 'name' e execute o corpo do loop." 
 
 Como o compilador interpretaria: 
-- Criar uma variável de string chamada name e configura-la com nulo. 
+- Criar uma variável de string chamada name e configurá-la com nulo. 
 - Atribuir o primeiro valor de nameArray a variável name. 
 - Executar o corpo do loop (o bloco de código dentro das chaves). 
 - Atribuir o próximo valor de nameArray a name. 
@@ -79,8 +96,8 @@ Como o compilador interpretaria:
 
 
 #### Diferenças entre FOR e WHILE
-Ele será útil quando você não souber quantas vezes o loop será executado e quiser continuar a executado apenas enquanto alguma condição for verdadeira. <br/>
-Mas se você souber quantas vezes o loop será executado (por exemplo, dependendo do tamanho de uma matriz, 7 vezes, etc.), um loop for será mais simples. Aqui está o loop anterior reescrito usando-se while. 
+O while será útil quando você não souber quantas vezes o loop será executado e quiser continuar a executá-lo apenas enquanto alguma condição for verdadeira. <br/>
+Mas se você souber quantas vezes o loop será executado (por exemplo, dependendo do tamanho de uma matriz, 7 vezes, etc.), um loop for será mais simples. 
 
 ---
 
@@ -109,7 +126,7 @@ Quando você usar o operador ponto em uma variável de referência de objeto, co
 <img src="img/control.png" />
 
 - Uma referência de objeto é apenas outro valor da variável. 
-- Algo que e despejado em uma xicara. Só que dessa vez é um controle remoto.  
+- Algo que é despejado em uma xícara. Só que dessa vez é um controle remoto.  
  
  <img src="img/glasses.png" />
 
@@ -198,7 +215,7 @@ Uma classe (ideia) especifica quais os principais atributos e comportamentos (se
 
 
 ### Método Get e Set
-Os métodos GET e SET serve para acessar e configurar dados declarados como PRIVATE . Os dados PRIVATE de uma classe só podem ser manipulados pelos métodos:
+Os métodos GET e SET servem para acessar e configurar dados declarados como PRIVATE . Os dados PRIVATE de uma classe só podem ser manipulados pelos métodos:
 - SET (método modificador) 
 - GET (método de acesso) 
 
@@ -223,8 +240,7 @@ Exemplo de método `set` como um validador de dados:
 ## Referência this/self
 - `this` ou `self` sempre está se referenciando a própria classe ou o objeto já instanciado. 
 - Traduzindo, this.ligada seria: a variável ligada desta classe recebe o valor de ligada 
-- O paramento recebe o valor do atributo
-- 
+- O atributo recebe o valor do parâmetro
 <img src="img/this.png" />
 
 
@@ -246,9 +262,7 @@ Exemplo de método `set` como um validador de dados:
 ### Error X Exception 
 - **Error**: resulta na finalização do programa
 - **Exception**: possível de tratar o erro e continuar a execução do programa
-- Hierarquia de tratamento:
-
-<img src="img/this.png" />
+- Ambas são subclasses de `Throwable`: `Error` (ex.: `OutOfMemoryError`) e `Exception` (ex.: `IOException`, `RuntimeException`)
 
 <br/>
 
@@ -257,7 +271,7 @@ Exemplo de método `set` como um validador de dados:
 Quando há a presença de caracteres que não condizem com nenhum padrão da lingua. Neste caso o analisador léxico sinaliza um erro informando a posição deste token.
 
 ## Erros Sintáticos
-São referentes a gramática da lingua,por exemplo, a falta de ponto -e-vírgula, ou espaçamento. Isso é detectado em tempo de compilação.
+São referentes à gramática da língua, por exemplo, a falta de ponto-e-vírgula, ou espaçamento. Isso é detectado em tempo de compilação.
 
 ## Erros Semânticos
 A semântica se refere ao significado que se quer dizer. Alguns tipos de erros podem ser:

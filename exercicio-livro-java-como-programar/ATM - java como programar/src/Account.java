@@ -3,30 +3,27 @@ public class Account {
 	
 	private int accountNumber;
 	private int pin;
-	private double availableBalace;
+	private double availableBalance;
 	private double totalBalance;
 	
 	//construtor padrao
-	public Account( int theAccount, int thePin, double theAvailableBalace, double theTotalBalance)
+	public Account( int theAccount, int thePin, double theAvailableBalance, double theTotalBalance)
 	{
 		accountNumber = theAccount;
 		pin = thePin;
-		availableBalace = theAvailableBalace;
+		availableBalance = theAvailableBalance;
 		totalBalance = theTotalBalance;
 	}
 	
 	//verifica se o PIN esta correto
 	public boolean validatePin( int userPIN)
 	{
-		if(userPIN == pin)
-			return true;
-		else
-			return false;
+		return userPIN == pin;
 	}
 	
 	public double getAvailableBalance()
 	{
-		return availableBalace;
+		return availableBalance;
 	}
 	
 	public double getTotalBalance()
@@ -46,7 +43,7 @@ public class Account {
 	
 	public void debit (double amount)
 	{
-		availableBalace -= amount;
+		availableBalance -= amount;
 		totalBalance -= amount;
 	}
 	

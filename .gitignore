@@ -7,7 +7,7 @@
 # Mobile Tools for Java (J2ME)
 .mtj.tmp/
 
-# Package Files #
+# Package Files
 *.jar
 *.war
 *.nar
@@ -15,26 +15,27 @@
 *.zip
 *.tar.gz
 *.rar
+!gradle-wrapper.jar
 
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 
 # Java
 *.class
-*.jar
-*.war
-*.ear
 
 # Eclipse
 .project
 .classpath
 .settings
 
-# Idea
-.idea
+# IntelliJ IDEA
+.idea/
 *.iml
 *.iws
 *.ipr
+
+# VS Code
+.vscode/
 
 # OS
 Thumbs.db
@@ -42,7 +43,6 @@ Thumbs.db
 
 # Gradle
 .gradle
-!gradle-wrapper.jar
 
 # Maven
 target
@@ -50,8 +50,4 @@ target
 # Build
 out
 build
-bin/*
-
-# IDEs and editors
-.vscode/*
-.idea/*
+bin/

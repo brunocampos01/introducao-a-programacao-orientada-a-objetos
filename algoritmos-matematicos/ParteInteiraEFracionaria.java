@@ -1,14 +1,14 @@
 public class ParteInteiraEFracionaria{
 
 	public static void main(String[] args) {	
-		// atributos
+		// variaveis locais
 		double n = gerador(); 
 		int parteInteira = (int) n;
 		double fracao = n - parteInteira;   
 
 		System.out.println("numero gerado: " +n);
 		System.out.println("parte INTEIRA: " +parteInteira);
-		System.out.println("parte FRACINARIA: " +fracao);
+		System.out.println("parte FRACIONARIA: " +fracao);
 	}
 	
 	// metodos

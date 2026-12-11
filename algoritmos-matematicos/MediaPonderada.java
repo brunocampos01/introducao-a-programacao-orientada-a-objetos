@@ -1,7 +1,7 @@
 public class MediaPonderada {
     public static void main(String[] args) {
 
-        // atributos
+        // variaveis locais
         double nota1 = random();
         double nota2 = random();
         double nota3 = random();

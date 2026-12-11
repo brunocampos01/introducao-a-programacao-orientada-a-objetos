@@ -1,7 +1,7 @@
 
 public class CashDispenser {
 	private final static int INITIAL_COUNT = 500;
-	private int count;	//numero de celulas q restam no caixa
+	private int count;	//numero de cedulas q restam no caixa
 	
 	public CashDispenser()
 	{
@@ -15,14 +15,11 @@ public class CashDispenser {
 		count -= billsRequired;		//update cedulas no caixa
 	}
 	
-	//indica se pode entregar tudo o q foi reuerido de cedulas
+	//indica se pode entregar tudo o q foi requerido de cedulas
 	public boolean isSufficientCashAvailable( int amount)
 	{
 		int billsRequired = amount/20;
 		
-		if( count >= billsRequired)
-			return true;
-		else
-			return false;
+		return count >= billsRequired;
 	}
 }

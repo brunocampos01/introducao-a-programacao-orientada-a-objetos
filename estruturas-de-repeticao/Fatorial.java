@@ -11,6 +11,9 @@ public class Fatorial {
     }
 
     public static double fatorial(int n) {
+        if (n < 0) {
+            throw new IllegalArgumentException("n deve ser >= 0");
+        }
         if (n == 0) {
             return 1;
         } else {

@@ -9,25 +9,27 @@ public static boolean ehRegular(int n)*/
 public class NumeroRegular {
     public static void main(String[] args) {
         //testes
-        System.out.println(ehRegular(60));
-        System.out.println(ehRegular(20));
-        System.out.println(ehRegular(5));
-        System.out.println(ehRegular(30));
+        System.out.println(ehRegular(60)); // true
+        System.out.println(ehRegular(20)); // true
+        System.out.println(ehRegular(5));  // true
+        System.out.println(ehRegular(30)); // true
+        System.out.println(ehRegular(14)); // false (7 e primo)
     }
 
     public static boolean ehRegular(int n) {
-        double resto;
-
-        if (n % 5 == 0) {
-            n = n / 5;
-            if (n % 3 == 0) {
-                n = n / 3;
-                if (n % 2 == 0) {
-                    n = n / 2;
-                    return true;
-                }
-            }
+        if (n < 1) {
+            return false;
         }
-        return false;
+        // remove todos os fatores 2, 3 e 5; se sobrar 1, o numero e regular
+        while (n % 2 == 0) {
+            n = n / 2;
+        }
+        while (n % 3 == 0) {
+            n = n / 3;
+        }
+        while (n % 5 == 0) {
+            n = n / 5;
+        }
+        return n == 1;
     }
 }

@@ -1,0 +1,36 @@
+name: compile
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  javac:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java: ['8', '21']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - name: Compile standalone exercises
+        run: |
+          set -euo pipefail
+          for f in algoritmos-matematicos/*.java estruturas-de-repeticao/*.java \
+                   estruturas-de-selecao/*.java primeiros-programas/*.java; do
+            # each file is its own program (some class names repeat across folders)
+            out="build/${f%.java}"
+            mkdir -p "$out"
+            javac -encoding UTF-8 -Xlint:all -d "$out" "$f"
+          done
+
+      - name: Compile ATM case study
+        run: |
+          javac -encoding UTF-8 -Xlint:all -d build/atm \
+            "exercicio-livro-java-como-programar/ATM - java como programar/src/"*.java

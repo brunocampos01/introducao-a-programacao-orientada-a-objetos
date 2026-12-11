@@ -1,10 +1,10 @@
 
-public class BankDataBase {
+public class BankDatabase {
 	
 	private Account[] accounts;
 	
 	//construtor padrao
-	public BankDataBase()
+	public BankDatabase()
 	{
 		accounts = new Account[2];
 		accounts[0] = new Account(12345, 54321, 1000, 1200);
@@ -15,15 +15,15 @@ public class BankDataBase {
 	private Account getAccount(int accountNumber)
 	{
 		//percorre todas as contas ate achar
-		for(Account currentAcount: accounts)
+		for(Account currentAccount: accounts)
 		{
-			if(currentAcount.getAccountNumber() == accountNumber)
+			if(currentAccount.getAccountNumber() == accountNumber)
 			{
-				return currentAcount;
+				return currentAccount;
 			}
 		}
 		
-		return null;	//se nunhuma correpondecia for encontrada
+		return null;	//se nenhuma correspondencia for encontrada
 	}
 	
 	//valida o PIN, conferindo no banco de dados
@@ -45,7 +45,7 @@ public class BankDataBase {
 	
 	public double getTotalBalance (int userAccountNumber)
 	{
-		return getAccount(userAccountNumber).getAvailableBalance();
+		return getAccount(userAccountNumber).getTotalBalance();
 	}
 	
 	public void credit(int userAccountNumber, double amount)

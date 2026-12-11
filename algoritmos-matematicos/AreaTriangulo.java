@@ -1,9 +1,9 @@
 public class AreaTriangulo {
     public static void main(String[] args) {
-        // atributos
+        // variaveis locais
         int base = randomTamanhos();
         int altura = randomTamanhos();
-        int areaTriangulo = (base * altura) / 2;
+        double areaTriangulo = (base * altura) / 2.0;
 
         System.out.println("Medidas do triangulo: " + base + ", " + altura);
         System.out.println(areaTriangulo);

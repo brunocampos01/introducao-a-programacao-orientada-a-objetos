@@ -6,7 +6,6 @@ public class SomaPA {
     }
 
     public static int somaNtermosPA(int a1, int r, int n) {
-        int soma;
-        return soma = (a1 + (a1 + (n - 1) * r)) * n / 2;
+        return (a1 + (a1 + (n - 1) * r)) * n / 2;
     }
 }

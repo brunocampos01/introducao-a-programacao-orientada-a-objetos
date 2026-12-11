@@ -3,7 +3,7 @@ neste caso é impossivel fazer com somente System.out.print*/
 
 public class WhileObrigatorio {
     public static void main(String[] args) {
-        // atributos
+        // variaveis locais
         double i = 0;
         double nAleatorio = Math.random() * 100;
         System.out.println(nAleatorio); // para saber qual numero ele pegou

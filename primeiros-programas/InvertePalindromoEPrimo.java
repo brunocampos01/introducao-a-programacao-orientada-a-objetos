@@ -1,16 +1,19 @@
 /*
-7. Crie uma classe para guardar um numero inteiro positivo ´ n com os seguintes metodos: ´
-• inv(n): inverte a ordem dos d´ıgitos de n. Exemplo: inv(782) = 287.
-• palindromo(n): verifica se n e ou n ´ ao pal ˜ ´ındromo, ou seja, se inv(n) == n. Exemplos de pal´ındromos:
-34543, 1, 99.
-• primo(n): verifica se n e primo, ou seja, que tem apenas dois divisores diferentes (1 e ele mesmo). ´
-Exemplos de primos: 2, 3, 5, ..., 577, ..., 997.
+7. Crie uma classe para guardar um numero inteiro positivo n com os seguintes metodos:
+- inv(n): inverte a ordem dos digitos de n. Exemplo: inv(782) = 287.
+- palindromo(n): verifica se n e ou nao palindromo, ou seja, se inv(n) == n. Exemplos de palindromos:
+  34543, 1, 99.
+- primo(n): verifica se n e primo, ou seja, que tem apenas dois divisores diferentes (1 e ele mesmo).
+  Exemplos de primos: 2, 3, 5, ..., 577, ..., 997.
  */
 public class InvertePalindromoEPrimo {
     public static void main(String[] args) {
-        System.out.println(inverteNumero(7631));
-        System.out.println(palindromo(3113));
-        System.out.println(primo(30));
+        System.out.println(inverteNumero(7631)); // 1367
+        System.out.println(palindromo(3113));    // true
+        System.out.println(palindromo(34543));   // true
+        System.out.println(palindromo(782));     // false
+        System.out.println(primo(30));           // false
+        System.out.println(primo(997));          // true
     }
 
     // 1º método - inverteNumero
@@ -25,36 +28,21 @@ public class InvertePalindromoEPrimo {
         return i;
     }
 
-    //2º método - palindromo
+    // 2º método - palindromo (funciona para qualquer quantidade de digitos)
     public static boolean palindromo(int numero) {
-        int milhar;
-        int centena;
-        int dezena;
-        int unidade;
-        int resto;
-
-        milhar = numero / 1000;
-        resto = numero % 1000;
-        centena = resto / 100;
-        resto = resto % 100;
-        dezena = resto / 10;
-        unidade = resto % 10;
-
-        return milhar == unidade && centena == dezena;
-
+        return inverteNumero(numero) == numero;
     }
 
-    //3º método - primo
+    // 3º método - primo
     public static boolean primo(int x) {
-        int cont = 0;
-        for (int a = 1; a <= x; a++) {
-            if (x % a == 0)
-                cont++;
-        }
-        if (cont == 2) {
-            return true;
-        } else {
+        if (x < 2) {
             return false;
         }
+        for (int a = 2; a * a <= x; a++) {
+            if (x % a == 0) {
+                return false;
+            }
+        }
+        return true;
     }
 }

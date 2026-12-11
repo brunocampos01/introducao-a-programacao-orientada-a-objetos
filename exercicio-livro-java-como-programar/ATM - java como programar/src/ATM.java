@@ -1,12 +1,12 @@
 public class ATM {
 	
-	private boolean userAutenticated;
+	private boolean userAuthenticated;
 	private int currentAccountNumber;
 	private Screen screen;
 	private Keypad keypad;
 	private CashDispenser cashDispenser;
 	private DepositSlot depositSlot;
-	private BankDataBase bankDataBase;
+	private BankDatabase bankDatabase;
 	
 	//constantes para as opcoes do menu
 	private static final int BALANCE_INQUIRY = 1;
@@ -14,15 +14,15 @@ public class ATM {
 	private static final int DEPOSIT = 3;
 	private static final int EXIT = 4;
 	
-	//construtor padaro para inicializar as variaveis e criar os objetos
+	//construtor padrao para inicializar as variaveis e criar os objetos
 	public ATM() {
-		userAutenticated = false;
+		userAuthenticated = false;
 		currentAccountNumber = 0;
 		screen = new Screen();
 		keypad = new Keypad();
 		cashDispenser = new CashDispenser();
 		depositSlot = new DepositSlot();
-		bankDataBase = new BankDataBase();
+		bankDatabase = new BankDatabase();
 	}
 	
 	//inicia o ATM
@@ -30,7 +30,7 @@ public class ATM {
 		while(true)
 		{
 			//faz loop enquanto usuario nao autenticado
-			while(!userAutenticated)
+			while(!userAuthenticated)
 			{
 				screen.displayMessageLine("\n-----------------------------------------------------");
 				screen.displayMessageLine("Bem Vindo!");
@@ -38,7 +38,7 @@ public class ATM {
 			}
 			
 			performTransactions();		//o usuario esta autenticado
-			userAutenticated = false;	//reinicia a variavel
+			userAuthenticated = false;	//reinicia a variavel
 			currentAccountNumber = 0;	//reinicia a variavel
 			screen.displayMessageLine("\n\n Obrigado.");
 		}
@@ -51,11 +51,11 @@ public class ATM {
 		screen.displayMessageLine("Numero de PIN: ");
 		int pin = keypad.getInput();
 		
-		//configura o userAuthenticated com um valor Booleano, passado pelo bankDataBase
-		userAutenticated = bankDataBase.authenticateUser( accountNumber, pin);
+		//configura o userAuthenticated com um valor Booleano, passado pelo bankDatabase
+		userAuthenticated = bankDatabase.authenticateUser( accountNumber, pin);
 		
 		//verifica se autenticacao esta OK
-		if(userAutenticated)
+		if(userAuthenticated)
 		{
 			currentAccountNumber = accountNumber;	//salva a conta do usuario na variavel temporaria
 		}
@@ -67,7 +67,7 @@ public class ATM {
 	
 	//exibir menu principal
 	private void performTransactions() {
-		Trasaction currentTrasaction = null; 	//armaze a transacao atual em processo
+		Transaction currentTransaction = null; 	//armazena a transacao atual em processo
 		boolean userExited = false;
 		
 		//faz o loop enquanto o usuario nao sair
@@ -82,9 +82,9 @@ public class ATM {
 			case WITHDRAWAL:
 			case DEPOSIT:
 			
-			currentTrasaction = createTrasaction (mainMenuSelection);
+			currentTransaction = createTransaction (mainMenuSelection);
 			
-			currentTrasaction.execute();	//excutar a trasacao escolhida
+			currentTransaction.execute();	//executar a transacao escolhida
 			break;
 			case EXIT:
 				screen.displayMessageLine("\nSaindo do sistema...");
@@ -98,7 +98,7 @@ public class ATM {
 	}
 	
 	private int displayMainMenu() {
-		screen.displayMessageLine("\n Menu pricipal");
+		screen.displayMessageLine("\n Menu principal");
 		screen.displayMessageLine("\n1 - Ver saldo");
 		screen.displayMessageLine("2 - Saque");
 		screen.displayMessageLine("3 - Deposito");
@@ -107,20 +107,20 @@ public class ATM {
 		return keypad.getInput();
 	}
 	
-	//retorna o objeto da subclasse de Trasaction escolhida
-	private Trasaction createTrasaction( int type) {
-		Trasaction temp = null;	//variavel temporaria
+	//retorna o objeto da subclasse de Transaction escolhida
+	private Transaction createTransaction( int type) {
+		Transaction temp = null;	//variavel temporaria
 		
-		//determina que Trasaction deve criar
+		//determina que Transaction deve criar
 		switch(type) {
 		case BALANCE_INQUIRY:
-			temp = new BalaceInquiry(currentAccountNumber, screen, bankDataBase);
+			temp = new BalanceInquiry(currentAccountNumber, screen, bankDatabase);
 			break;
 		case WITHDRAWAL:
-			temp = new Withdrawal(currentAccountNumber, screen, bankDataBase, keypad, cashDispenser);
+			temp = new Withdrawal(currentAccountNumber, screen, bankDatabase, keypad, cashDispenser);
 			break;
 		case DEPOSIT:
-			temp = new Deposit(currentAccountNumber, screen, bankDataBase, keypad, depositSlot);
+			temp = new Deposit(currentAccountNumber, screen, bankDatabase, keypad, depositSlot);
 			break;
 		}	
 		return temp;

@@ -3,13 +3,16 @@ Cálculo do n-ésimo termo da Seqüência de Fibonacci:
 public static int fibonacci(int n)
 o 1 termo = 0, 2 termo = 1, 3 termo = 1, 4 termo = (soma dos dois anteriores*/
 
-public class SequenciaFibonaci {
+public class SequenciaFibonacci {
     public static void main(String[] args) {
         //teste
         System.out.println(fibonacci(13));
     }
 
     public static int fibonacci(int n) {
+        if (n < 1) {
+            throw new IllegalArgumentException("n deve ser >= 1");
+        }
         if (n == 1) {
             return 0;
         }

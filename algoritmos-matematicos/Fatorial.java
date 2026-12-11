@@ -1,10 +1,11 @@
 public class Fatorial {
     public static void main(String[] args) {
-        int fat = 3;
+        int n = 5;
+        long fat = 1;
 
-        for (int n = 2; n <= 3; n++) {
-            fat = fat * (n - 1);
-            System.out.println(fat);
+        for (int i = 2; i <= n; i++) {
+            fat = fat * i;
         }
+        System.out.println(n + "! = " + fat);
     }
 }

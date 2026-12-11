@@ -11,7 +11,7 @@ public class AumentoSalarioWHILE {
         double novoSal;
         Scanner entrada = new Scanner(System.in);
 
-        // atributos
+        // variaveis locais
         i = 2007;
         salario0 = 1000;
         porcentagem = 0.015;

@@ -1,4 +1,4 @@
-public class Withdrawal extends Trasaction{
+public class Withdrawal extends Transaction{
 	private int amount;
 	private Keypad keypad;
 	private CashDispenser cashDispenser;
@@ -6,10 +6,10 @@ public class Withdrawal extends Trasaction{
 	private final static int CANCELED = 6;
 	
 	//construtor padrao
-	public Withdrawal (int userAccountNumber, Screen atmScreen, BankDataBase atmBankDataBase, Keypad atmKeyPad, CashDispenser atmCashDispenser)
+	public Withdrawal (int userAccountNumber, Screen atmScreen, BankDatabase atmBankDatabase, Keypad atmKeyPad, CashDispenser atmCashDispenser)
 	{
-		//inicializa as variaveis da supercliasse
-		super( userAccountNumber, atmScreen, atmBankDataBase);
+		//inicializa as variaveis da superclasse
+		super( userAccountNumber, atmScreen, atmBankDatabase);
 		
 		//inicializa teclado e dispensador
 		keypad = atmKeyPad;
@@ -22,7 +22,7 @@ public class Withdrawal extends Trasaction{
 		boolean cashDispensed = false; //cedulas nao entregues
 		double availableBalance;	//quantia disponivel para saque
 		
-		BankDataBase bankDataBase = getBankDataBase();
+		BankDatabase bankDatabase = getBankDatabase();
 		Screen screen = getScreen();
 		
 		//faz o loop ate entregar as cedulas ou o usuario cancela
@@ -33,7 +33,7 @@ public class Withdrawal extends Trasaction{
 			//verifica se usuario escolheu um quantia para saque
 			if(amount != CANCELED)
 			{
-				availableBalance = bankDataBase.getAvailableBalance(getAccountNumber());	//saldo disponivel
+				availableBalance = bankDatabase.getAvailableBalance(getAccountNumber());	//saldo disponivel
 				
 				if(amount <= availableBalance)
 				{
@@ -41,7 +41,7 @@ public class Withdrawal extends Trasaction{
 					if(cashDispenser.isSufficientCashAvailable(amount))
 					{
 						//update na conta
-						bankDataBase.debit(getAccountNumber(),amount);
+						bankDatabase.debit(getAccountNumber(),amount);
 						cashDispenser.dispenseCash(amount);	//entrega as cedulas
 						cashDispensed = true;	//cedulas entregues !
 						
@@ -54,12 +54,14 @@ public class Withdrawal extends Trasaction{
 					screen.displayMessageLine("\n Voce nao tem fundos para isso. TA POBRE...");
 			}
 			else
+			{
 				screen.displayMessageLine("\n Cancelando transacao...");
-			return;
+				return;	//usuario cancelou: sai sem repetir o menu
+			}
 		} while (!cashDispensed);	
 	}	//fim metodo execute
 	
-	//exibe um menu de opcos de saque e a opcao cancelar
+	//exibe um menu de opcoes de saque e a opcao cancelar
 	private int displayMenuOfAmounts()
 	{
 		int userChoice = 0;
@@ -74,16 +76,16 @@ public class Withdrawal extends Trasaction{
 			screen.displayMessageLine("3: $60");
 			screen.displayMessageLine("4: $100");
 			screen.displayMessageLine("5: $200");
-			screen.displayMessageLine("6: cancel transation");
-			screen.displayMessageLine("\n Choice a withdrawal amount:");
+			screen.displayMessageLine("6: cancel transaction");
+			screen.displayMessageLine("\n Choose a withdrawal amount:");
 			
-			int input = keypad.getInput();	//obtem a entreda do usuario
+			int input = keypad.getInput();	//obtem a entrada do usuario
 			
 			switch (input)
 			{
 			case 1:	//usuario escolheu 
 			case 2: //escolheu uma opcao de 1 a 5
-			case 3: //quantia correspondete do array de quantias
+			case 3: //quantia correspondente do array de quantias
 			case 4:
 			case 5:
 				userChoice = amounts[input];	//salva a escolha do usuario

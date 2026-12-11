@@ -16,6 +16,6 @@ public class Screen {
 	//exibe valor em dolar
 	public void displayDollarAmount(double amount)
 	{
-		System.out.printf("$%, .2f", amount);
+		System.out.printf("$%,.2f", amount);
 	}
 }

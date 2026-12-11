@@ -10,7 +10,7 @@ public class OperadorTernario {
         System.out.println("Digite a nota do aluno: ");
         nota = entrada.nextDouble();
 
-        // sustitui o if else
+        // substitui o if else
         System.out.println(nota >= 5.75 ? "aprovado" : "reprovado");
     }
 

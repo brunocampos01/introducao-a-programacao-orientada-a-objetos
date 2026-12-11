@@ -1,14 +1,14 @@
 
-public class Deposit extends Trasaction{
+public class Deposit extends Transaction{
 	private double amount;
 	private Keypad keypad;
 	private DepositSlot depositSlot;
 	private final static int CANCELED = 0;
 	
 	//construtor padrao
-	public Deposit ( int userAccountNumber, Screen atmScreen, BankDataBase atmBankDataBase, Keypad atmKeypad, DepositSlot atmDepositSlot)
+	public Deposit ( int userAccountNumber, Screen atmScreen, BankDatabase atmBankDatabase, Keypad atmKeypad, DepositSlot atmDepositSlot)
 	{
-		super(userAccountNumber, atmScreen, atmBankDataBase);	//inicializa as variaveis da superclasse
+		super(userAccountNumber, atmScreen, atmBankDatabase);	//inicializa as variaveis da superclasse
 		
 		keypad = atmKeypad;
 		depositSlot = atmDepositSlot;
@@ -17,7 +17,7 @@ public class Deposit extends Trasaction{
 	@Override
 	public void execute()
 	{
-		BankDataBase bankDataBase = getBankDataBase();
+		BankDatabase bankDatabase = getBankDatabase();
 		Screen screen = getScreen();
 		
 		amount = promptForDepositAmount();	//obtem a quantidade depositada
@@ -37,10 +37,10 @@ public class Deposit extends Trasaction{
 				screen.displayMessageLine("\n Seu envelope foi recebido. \nNOTA: O dinheiro nao sera depositado pois nao confiamos em vc."
 						+ "Primeiro teremos que verificar o envelope. ");
 				
-				//credita na consta
-				bankDataBase.credit(getAccountNumber(), amount);
+				//credita na conta
+				bankDatabase.credit(getAccountNumber(), amount);
 			}
-			else	//envepole nao recebido
+			else	//envelope nao recebido
 			{
 				screen.displayMessageLine("\n Vc nao inseriu o envelope, entao a transacao sera cancelada. :( ");
 			}

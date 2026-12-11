@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 public class AumentoSalarioFOR {
     public static void main(String[] args) {
-        // atributos
+        // variaveis locais
         int i;
         int anoA;
         double porcentagem;

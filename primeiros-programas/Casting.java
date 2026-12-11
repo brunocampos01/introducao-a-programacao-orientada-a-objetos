@@ -1,7 +1,7 @@
 public class Casting {
-    // converte um long para int
+    // converte um double para short (pode perder informacao: overflow)
     public static void main(String[] args) {
-        // atributos
+        // variaveis locais
         double a = 2147483;
         short b = (short) a;
         // sempre entre parenteses

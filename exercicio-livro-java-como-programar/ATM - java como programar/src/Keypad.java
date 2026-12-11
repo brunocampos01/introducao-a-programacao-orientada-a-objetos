@@ -3,7 +3,7 @@ import java.util.Scanner;
 public class Keypad {
 	private Scanner input;
 	
-	//cosntrutor
+	//construtor
 	public Keypad()
 	{
 		input = new Scanner (System.in);

@@ -14,7 +14,7 @@ public class PremioSeguro2 {
         if (sexo == 'm') {
             if (idade <= 24) {
                 valorPremio = 0.1 * valorVeiculo;
-            } else if (idade > 24 && idade <= 33) {
+            } else if (idade <= 33) {
                 valorPremio = 0.1 * valorVeiculo + 0.1 * valorVeiculo;
             } else {
                 valorPremio = 0.1 * valorVeiculo + 0.2 * valorVeiculo;
@@ -22,7 +22,7 @@ public class PremioSeguro2 {
         } else if (sexo == 'f') {
             if (idade <= 24) {
                 valorPremio = 0.1 * valorVeiculo + 0.05 * valorVeiculo;
-            } else if (idade > 24 && idade <= 33) {
+            } else if (idade <= 33) {
                 valorPremio = 0.1 * valorVeiculo + 0.2 * valorVeiculo;
             } else {
                 valorPremio = 0.1 * valorVeiculo + 0.35 * valorVeiculo;
@@ -30,7 +30,7 @@ public class PremioSeguro2 {
         }
 
         String msg = ("Uma pessoa do sexo " + sexo + " com " + idade + " anos e tendo um carro de "
-                + valorVeiculo + ", recebera do seguro " + valorPremio + " reais.");
+                + valorVeiculo + ", pagara de premio " + valorPremio + " reais.");
         return msg;
     }
 }

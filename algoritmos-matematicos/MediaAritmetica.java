@@ -1,6 +1,6 @@
 public class MediaAritmetica {
     public static void main(String[] args) {
-        // atributos
+        // variaveis locais
         double nota1 = Math.random() * 10;
         double nota2 = Math.random() * 10;
         double nota3 = Math.random() * 10;

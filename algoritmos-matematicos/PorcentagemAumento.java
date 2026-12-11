@@ -1,8 +1,8 @@
 public class PorcentagemAumento {
     public static void main(String[] args) {
 
-        // atributos
-        double salario = RandomSalario();
+        // variaveis locais
+        double salario = randomSalario();
         double aumento = salario * 0.25;
         double novoSalario = salario + aumento;
 
@@ -11,9 +11,8 @@ public class PorcentagemAumento {
     }
 
     // metodos
-    public static double RandomSalario() {
-        double salarioMinimo = Math.random() * 1000;
-        return salarioMinimo;
+    public static double randomSalario() {
+        return Math.random() * 1000;
     }
 
 }
